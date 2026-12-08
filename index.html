@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080E1E">
+  <meta name="description" content="بوابة التوظيف والفرص — مبادرة مننا لأهلنا (قرية نهطاي) بتنظيم اتحاد شباب يدير شباب YLY - تراك التمكين الاقتصادي">
+  <title>بوابة التوظيف والفرص — مبادرة مننا لأهلنا | قرية نهطاي</title>
+
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header / Hero Section -->
+  <header class="hero">
+    <div class="hero-accent-bar" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <!-- Official Logos Bar -->
+      <div class="logos-bar" aria-label="الشعارات الرسمية للمبادرة">
+        <div class="logo-slot">
+          <img
+            src="logo-yly.avif"
+            alt="شعار اتحاد شباب يدير شباب YLY"
+            class="brand-logo"
+            onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
+          >
+          <div class="logo-fallback" hidden>
+            <span class="logo-fallback-code">YLY</span>
+            <span class="logo-fallback-sub">اتحاد شباب يدير شباب</span>
+          </div>
+        </div>
+
+        <div class="logos-divider" aria-hidden="true"></div>
+
+        <div class="logo-slot">
+          <img
+            src="log-lahlna.jpeg"
+            alt="شعار مبادرة مننا لأهلنا"
+            class="brand-logo"
+            onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
+          >
+          <div class="logo-fallback logo-fallback--gold" hidden>
+            <span class="logo-fallback-code">مننا لأهلنا</span>
+            <span class="logo-fallback-sub">قرية نهطاي</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Track Pill -->
+      <div class="hero-badge">
+        <span class="hero-badge-dot" aria-hidden="true"></span>
+        <span>اتحاد شباب يدير شباب (YLY) • تراك التمكين الاقتصادي</span>
+      </div>
+
+      <!-- Hero Title & Subtitle -->
+      <h1 class="hero-title">بوابة التوظيف والفرص — مبادرة مننا لأهلنا (قرية نهطاي)</h1>
+      <p class="hero-subtitle">
+        تراك التمكين الاقتصادي — اختر الفرصة المناسبة لك وسجّل بياناتك، وفريق YLY سيتولى التقديم لك مباشرة لدى الشركات.
+      </p>
+
+      <!-- Quick Stats Strip -->
+      <div class="hero-stats" aria-label="إحصائيات الفرص المتاحة">
+        <div class="stat-pill">
+          <strong id="totalCompaniesCount">11</strong>
+          <span>شركة ومؤسسة شريكة</span>
+        </div>
+        <div class="stat-pill">
+          <strong id="totalRolesCount">21</strong>
+          <span>فرصة ومسار وظيفي</span>
+        </div>
+        <div class="stat-pill">
+          <strong>مجانًا</strong>
+          <span>تقديم مباشر عبر فريق YLY</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Search & Filter Controls -->
+  <section class="controls-section" aria-label="البحث والتصفية">
+    <div class="container">
+      <div class="controls-card">
+        <!-- Search Box -->
+        <div class="search-wrapper">
+          <label for="searchInput" class="sr-only">ابحث بالمسمى الوظيفي أو اسم الشركة أو المكان</label>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="ابحث بالمسمى الوظيفي، اسم الشركة، أو المكان (مثال: طنطا، زفتى، كاشير، تمويل)..."
+            autocomplete="off"
+          >
+          <button type="button" id="clearSearchBtn" class="clear-search-btn" aria-label="مسح البحث" hidden>
+            ✕
+          </button>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="filter-pills" role="tablist" aria-label="تصنيف الوظائف">
+          <button type="button" class="filter-pill is-active" data-category="الكل" role="tab" aria-selected="true">
+            الكل
+            <span class="pill-count" data-count="الكل">11</span>
+          </button>
+          <button type="button" class="filter-pill" data-category="تمويل ومبيعات" role="tab" aria-selected="false">
+            تمويل ومبيعات
+            <span class="pill-count" data-count="تمويل ومبيعات">5</span>
+          </button>
+          <button type="button" class="filter-pill" data-category="مطاعم وضيافة" role="tab" aria-selected="false">
+            مطاعم وضيافة
+            <span class="pill-count" data-count="مطاعم وضيافة">2</span>
+          </button>
+          <button type="button" class="filter-pill" data-category="تصميم وتكنولوجيا وتدريب" role="tab" aria-selected="false">
+            تصميم وتكنولوجيا وتدريب
+            <span class="pill-count" data-count="تصميم وتكنولوجيا وتدريب">2</span>
+          </button>
+          <button type="button" class="filter-pill" data-category="خدمات وتجزئة" role="tab" aria-selected="false">
+            خدمات وتجزئة
+            <span class="pill-count" data-count="خدمات وتجزئة">2</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Job Listings -->
+  <main class="main-content">
+    <div class="container">
+      <div class="results-header">
+        <p class="results-summary" id="resultsSummary" aria-live="polite">
+          عرض <strong>11</strong> فرصة متاحة
+        </p>
+        <span class="results-hint">اضغط على «قدّم الآن» لتسجيل بياناتك في دقيقة واحدة</span>
+      </div>
+
+      <div class="jobs-grid" id="jobsGrid">
+        <!-- Job cards rendered dynamically by app.js -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-state-icon" aria-hidden="true">🔍</div>
+        <h2>لم نجد فرصًا مطابقة لبحثك</h2>
+        <p>جرّب البحث بكلمة أخرى أو أعد ضبط التصنيف لعرض جميع الفرص المتاحة.</p>
+        <button type="button" class="btn btn-secondary" id="resetFiltersBtn">عرض جميع الفرص</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>مبادرة مننا لأهلنا — قرية نهطاي</strong>
+        <p>تنظيم اتحاد شباب يدير شباب (YLY) • تراك التمكين الاقتصادي</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Modal -->
+  <div class="modal-backdrop" id="applyModal" role="dialog" aria-modal="true" aria-labelledby="applyModalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">استمارة التقديم الموحدة • YLY</span>
+          <h2 class="modal-title" id="applyModalTitle">التقديم على فرصة عمل</h2>
+        </div>
+        <button type="button" class="modal-close" id="closeApplyModalBtn" aria-label="إغلاق النافذة">✕</button>
+      </div>
+
+      <!-- Form View -->
+      <form id="applicationForm" class="modal-body" novalidate>
+        <div class="form-banner">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 16v-4M12 8h.01"></path>
+          </svg>
+          <span>تُرسل بياناتك مباشرة إلى فريق التمكين الاقتصادي بـ YLY للتنسيق مع مسؤول التوظيف بالشركة.</span>
+        </div>
+
+        <!-- Company & Role (Auto-filled) -->
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="companyInput" class="form-label">الشركة المختارة</label>
+            <input type="text" id="companyInput" name="company" class="form-control is-readonly" readonly>
+          </div>
+
+          <div class="form-group">
+            <label for="roleSelect" class="form-label">الوظيفة المطلوبة <span class="required">*</span></label>
+            <select id="roleSelect" name="role" class="form-control" required hidden></select>
+            <input type="text" id="roleReadonlyInput" class="form-control is-readonly" readonly hidden>
+          </div>
+        </div>
+
+        <!-- Names -->
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fullNameAr" class="form-label">الاسم رباعي باللغة العربية <span class="required">*</span></label>
+            <input
+              type="text"
+              id="fullNameAr"
+              name="fullNameAr"
+              class="form-control"
+              placeholder="مثال: أحمد محمد علي حسن"
+              required
+            >
+            <small class="field-hint">يرجى كتابة الاسم رباعيًا باللغة العربية (4 أسماء على الأقل).</small>
+            <small class="field-error" id="fullNameArError" role="alert"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="fullNameEn" class="form-label">الاسم رباعي باللغة الإنجليزية <span class="required">*</span></label>
+            <input
+              type="text"
+              id="fullNameEn"
+              name="fullNameEn"
+              class="form-control"
+              dir="ltr"
+              placeholder="e.g. Ahmed Mohamed Ali Hassan"
+              required
+            >
+            <small class="field-hint">اكتب الاسم رباعيًا بالحروف الإنجليزية (4 أسماء على الأقل).</small>
+            <small class="field-error" id="fullNameEnError" role="alert"></small>
+          </div>
+        </div>
+
+        <!-- Phones -->
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="phoneInput" class="form-label">رقم الموبايل / واتساب <span class="required">*</span></label>
+            <input
+              type="tel"
+              id="phoneInput"
+              name="phone"
+              class="form-control"
+              dir="ltr"
+              inputmode="numeric"
+              maxlength="11"
+              placeholder="01012345678"
+              required
+            >
+            <small class="field-hint">11 رقم يبدأ بـ 01 (متاح عليه واتساب للتواصل).</small>
+            <small class="field-error" id="phoneError" role="alert"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="altPhoneInput" class="form-label">رقم موبايل بديل (اختياري)</label>
+            <input
+              type="tel"
+              id="altPhoneInput"
+              name="altPhone"
+              class="form-control"
+              dir="ltr"
+              inputmode="numeric"
+              maxlength="11"
+              placeholder="01xxxxxxxxx"
+            >
+            <small class="field-error" id="altPhoneError" role="alert"></small>
+          </div>
+        </div>
+
+        <!-- Age & Education -->
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="ageInput" class="form-label">السن <span class="required">*</span></label>
+            <input
+              type="number"
+              id="ageInput"
+              name="age"
+              class="form-control"
+              min="16"
+              max="65"
+              inputmode="numeric"
+              placeholder="مثال: 23"
+              required
+            >
+            <small class="field-error" id="ageError" role="alert"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="educationInput" class="form-label">المؤهل الدراسي والتخصص <span class="required">*</span></label>
+            <input
+              type="text"
+              id="educationInput"
+              name="education"
+              class="form-control"
+              list="educationSuggestions"
+              placeholder="مثال: بكالوريوس تجارة - محاسبة / دبلوم صنايع / طالب"
+              required
+            >
+            <datalist id="educationSuggestions">
+              <option value="بكالوريوس تجارة">
+              <option value="ليسانس آداب">
+              <option value="ليسانس حقوق">
+              <option value="بكالوريوس نظم ومعلومات">
+              <option value="بكالوريوس هندسة">
+              <option value="بكالوريوس حاسبات ومعلومات">
+              <option value="معهد فني تجاري">
+              <option value="دبلوم فني (تجاري / صناعي / زراعي)">
+              <option value="طالب جامعي">
+              <option value="ثانوية عامة">
+            </datalist>
+            <small class="field-error" id="educationError" role="alert"></small>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="form-group">
+          <label for="locationInput" class="form-label">محل الإقامة <span class="required">*</span></label>
+          <input
+            type="text"
+            id="locationInput"
+            name="location"
+            class="form-control"
+            placeholder="مثال: قرية نهطاي / مركز زفتى / الغربية"
+            required
+          >
+          <small class="field-hint">اكتب القرية / المركز / المحافظة (مثال: قرية نهطاي / زفتى / الغربية).</small>
+          <small class="field-error" id="locationError" role="alert"></small>
+        </div>
+
+        <!-- Experience -->
+        <div class="form-group">
+          <label for="experienceInput" class="form-label">الخبرات السابقة (اختياري)</label>
+          <textarea
+            id="experienceInput"
+            name="experience"
+            class="form-control form-textarea"
+            rows="3"
+            placeholder="اذكر بإيجاز أي خبرات عمل سابقة، تدريبات، أو مهارات متعلقة بالوظيفة..."
+          ></textarea>
+        </div>
+
+        <!-- CV Upload -->
+        <div class="form-group cv-section">
+          <label for="cvFileInput" class="form-label">
+            رفع السيرة الذاتية (CV) <span class="required" id="cvRequiredStar">*</span>
+          </label>
+
+          <div class="file-upload-box" id="fileUploadBox">
+            <input
+              type="file"
+              id="cvFileInput"
+              name="cvFile"
+              class="file-input"
+              accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+            >
+            <div class="file-upload-content" id="fileUploadContent">
+              <span class="file-upload-icon" aria-hidden="true">📄</span>
+              <span class="file-upload-title" id="fileUploadTitle">اضغط هنا لاختيار ملف السيرة الذاتية</span>
+              <span class="file-upload-meta">الصيغ المسموحة: PDF, DOC, DOCX, JPG, PNG (الحد الأقصى 5 ميجابايت)</span>
+            </div>
+          </div>
+          <small class="field-error" id="cvError" role="alert"></small>
+
+          <label class="checkbox-card" for="noCvCheckbox">
+            <input type="checkbox" id="noCvCheckbox" name="noCv">
+            <span>لا يوجد لدي CV جاهز حاليًا (سأقوم بتجهيزه لاحقًا)</span>
+          </label>
+        </div>
+
+        <!-- Submission Error Box -->
+        <div class="form-alert" id="formSubmitError" role="alert" hidden></div>
+
+        <!-- Footer Buttons -->
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" id="cancelApplyBtn">إلغاء</button>
+          <button type="submit" class="btn btn-primary btn-submit" id="submitApplyBtn">
+            <span class="btn-text">إرسال طلب التقديم</span>
+            <span class="spinner" aria-hidden="true" hidden></span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Success Confirmation View -->
+      <div class="modal-body success-view" id="applySuccessView" hidden>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h3>تم تسجيل طلبك بنجاح!</h3>
+        <p id="successSummaryText">
+          تم استلام بياناتك بنجاح. سيتولى فريق تراك التمكين الاقتصادي بمبادرة «مننا لأهلنا - YLY» مراجعة طلبك والتقديم لك مباشرة لدى الشركة.
+        </p>
+        <div class="whatsapp-note">
+          <strong>ملاحظة هامة:</strong>
+          يرجى التأكد من تفعيل تطبيق واتساب على الرقم المسجل، حيث سيتم التواصل معك من خلال فريق YLY أو مسؤولي التوظيف بالشركة لتحديد مواعيد المقابلات.
+        </div>
+        <div class="success-actions">
+          <button type="button" class="btn btn-primary" id="successDoneBtn">العودة إلى الفرص</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="app.js"></script>
+</body>
+</html>
